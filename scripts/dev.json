@@ -1,0 +1,591 @@
+{
+  "meta": {
+    "appTitle": "Okaneda.com \u2014 Bitcoin-Native Marketplace",
+    "canonicalUrl": "https://okaneda.com",
+    "defaultRoute": "/global-home",
+    "dashboardRoute": "/dashboard",
+    "pricingRoute": "/sign-up/pricing"
+  },
+  "ui": {
+    "currency": {
+      "satsUnit": "sats",
+      "btcUnit": "BTC",
+      "rateLockBadge": "Oracle Quote Window",
+      "perMinuteUnit": "sats/min"
+    },
+    "controls": {
+      "roleSelectorLabel": "Active Role",
+      "resourceStatusLabel": "Network & Inventory Resources",
+      "buyNow": "Settle Instantly",
+      "placeBid": "Lock HODL Bond & Bid",
+      "bookSlot": "Reserve via Action Scheduler",
+      "startStream": "Stream with L402 Sats",
+      "stopStream": "Pause Meter",
+      "openEscrow": "Inspect Settlement Flow",
+      "prescribeBundle": "Bundle Herbs & Refill Schedule",
+      "verifyCredential": "Complete Practitioner Attestation",
+      "coSignPsbt": "Co-Sign 2-of-3 PSBT",
+      "releaseHodl": "Verify Delivery & Release HODL",
+      "emptyState": "No items match the active role, business rules, or resource state."
+    },
+    "badges": {
+      "coaVerified": "COA & Heavy-Metal Verified",
+      "hodlActive": "Lightning HODL Bond Ready",
+      "multisigRequired": "2-of-3 Multi-Sig PSBT",
+      "fallbackOnchain": "On-Chain Fallback (LND Capacity Low)",
+      "cdnDegraded": "Audio/VOD Mode (Live CDN At Capacity)"
+    },
+    "sections": {
+      "catalogHeading": "Bitcoin-Native Asset & Herbal Dispensary Catalog",
+      "auctionHeading": "Dynamic Auctions & Cryptographic Bid Bonds",
+      "clinicHeading": "Holistic Healthcare & Action Scheduler Workspace",
+      "streamHeading": "L402 Metered On-Demand Streams",
+      "escrowHeading": "Collaborative Custody & Atomic Settlement"
+    },
+    "disclaimers": {
+      "herbal": "Statements regarding dietary supplements and traditional Chinese herbs have not been evaluated by regulatory agencies and are not intended to diagnose, treat, cure, or prevent disease."
+    }
+  },
+  "oracle": {
+    "fiatCode": "USD",
+    "fiatSymbol": "$",
+    "satsPerBtc": 100000000,
+    "btcFiatRate": 98500,
+    "quoteLockSeconds": 900
+  },
+  "roles": {
+    "defaultRole": "buyer",
+    "definitions": {
+      "guest": {
+        "label": "Guest Visitor",
+        "allowedFlows": [
+          "catalog",
+          "auctions",
+          "streams-preview"
+        ],
+        "canTransact": false,
+        "dashboardTabs": []
+      },
+      "buyer": {
+        "label": "Buyer / Patient",
+        "allowedFlows": [
+          "catalog",
+          "auctions",
+          "clinic",
+          "streams",
+          "escrow",
+          "ledger"
+        ],
+        "canTransact": true,
+        "dashboardTabs": [
+          "catalog",
+          "auctions",
+          "clinic",
+          "streams",
+          "escrow",
+          "ledger"
+        ]
+      },
+      "merchant": {
+        "label": "Retail & Digital Merchant",
+        "allowedFlows": [
+          "catalog",
+          "escrow",
+          "ledger"
+        ],
+        "canTransact": true,
+        "dashboardTabs": [
+          "catalog",
+          "escrow",
+          "ledger"
+        ]
+      },
+      "auctioneer": {
+        "label": "Auction Seller",
+        "allowedFlows": [
+          "auctions",
+          "streams",
+          "escrow",
+          "ledger"
+        ],
+        "canTransact": true,
+        "dashboardTabs": [
+          "auctions",
+          "streams",
+          "escrow",
+          "ledger"
+        ]
+      },
+      "practitioner": {
+        "label": "Holistic Practitioner (D.C. / L.Ac.)",
+        "allowedFlows": [
+          "clinic",
+          "catalog",
+          "streams",
+          "escrow",
+          "ledger"
+        ],
+        "requiresCredential": true,
+        "canTransact": true,
+        "dashboardTabs": [
+          "clinic",
+          "catalog",
+          "streams",
+          "ledger"
+        ]
+      },
+      "creator": {
+        "label": "Stream Creator",
+        "allowedFlows": [
+          "streams",
+          "catalog",
+          "ledger"
+        ],
+        "canTransact": true,
+        "dashboardTabs": [
+          "streams",
+          "ledger"
+        ]
+      },
+      "arbiter": {
+        "label": "Okaneda Escrow Arbiter",
+        "allowedFlows": [
+          "escrow",
+          "ledger"
+        ],
+        "canTransact": true,
+        "dashboardTabs": [
+          "escrow",
+          "ledger"
+        ]
+      }
+    }
+  },
+  "businessLogic": {
+    "multisigThresholdFiat": 500,
+    "highTicketThresholdFiat": 25000,
+    "bidBondRate": 0.03,
+    "minBidBondSats": 5000,
+    "cancellationWindowHours": 24,
+    "fees": {
+      "tangibleFixed": 0.03,
+      "digitalFixed": 0.045,
+      "auctionFinal": 0.04,
+      "highTicketEscrow": 0.0125,
+      "streamRouting": 0.07,
+      "clinicBooking": 0.025
+    },
+    "flowRouting": {
+      "/marketplace/catalog": {
+        "flow": "catalog",
+        "categoryFilter": "all"
+      },
+      "/marketplace/herbs-supplements": {
+        "flow": "catalog",
+        "categoryFilter": "wellness_consumable",
+        "requireCoa": true
+      },
+      "/marketplace/auctions": {
+        "flow": "auctions"
+      },
+      "/marketplace/healthcare": {
+        "flow": "clinic",
+        "unverifiedRedirectFlow": "credential-gate"
+      },
+      "/marketplace/streams": {
+        "flow": "streams"
+      },
+      "/marketplace/escrow": {
+        "flow": "escrow"
+      },
+      "/marketplace/ledger": {
+        "flow": "ledger"
+      }
+    },
+    "escrowSteps": [
+      {
+        "id": "quote",
+        "label": "1. Oracle Rate & Fee Lock"
+      },
+      {
+        "id": "lock",
+        "label": "2. HODL Invoice / 2-of-3 PSBT Lock"
+      },
+      {
+        "id": "fulfill",
+        "label": "3. Carrier / Session / Payload Proof"
+      },
+      {
+        "id": "release",
+        "label": "4. Final Satoshi Settlement"
+      }
+    ]
+  },
+  "companyResources": {
+    "lightningNode": {
+      "id": "lnd-okaneda-01",
+      "label": "LND Liquidity Pool",
+      "inboundCapacitySats": 45000000,
+      "minHealthySats": 1000000,
+      "online": true
+    },
+    "bitcoinFullNode": {
+      "id": "bitcoind-taproot-01",
+      "label": "Taproot PSBT Coordinator",
+      "blockHeight": 931420,
+      "online": true
+    },
+    "streamCdn": {
+      "id": "cdn-l402-west",
+      "label": "L402 Edge Transcoder",
+      "activeStreams": 38,
+      "maxStreams": 200,
+      "webrtcTurnOnline": true
+    },
+    "arbiterDesk": {
+      "id": "arbiter-quorum",
+      "label": "2-of-3 Arbiter Quorum",
+      "activeArbiters": 5,
+      "minQuorum": 2
+    },
+    "dispensary": {
+      "id": "tcm-lot-vault",
+      "label": "Verified Herbal & Supplement Lots",
+      "citesFilterEnabled": true,
+      "availableLots": [
+        "LOT-TCM-2026-88",
+        "LOT-SUP-2026-14",
+        "LOT-HRB-2026-51"
+      ]
+    }
+  },
+  "corpHeader": {
+    "brandLabel": "Okaneda.com",
+    "baseUrl": "",
+    "copyright": "\u00a9 2026 Okaneda.com. Settled Natively on Bitcoin.",
+    "languages": [
+      {
+        "code": "en",
+        "label": "English"
+      },
+      {
+        "code": "ja",
+        "label": "\u65e5\u672c\u8a9e"
+      }
+    ],
+    "corpGlobal": [
+      {
+        "title": "Tangible, Digital, Auction & Holistic Commerce on Bitcoin",
+        "subtitle": "Collaborative 2-of-3 PSBT escrow, Lightning HODL auctions, L402 streams, and Action-Scheduled clinical care.",
+        "moduleSrc": "content/use-cases/vr/fujisan.mjs",
+        "align": "end",
+        "playTimeMs": 14000
+      }
+    ],
+    "navItems": [
+      {
+        "label": "Global Home",
+        "href": "/global-home",
+        "view": "corp-global",
+        "sections": [
+          {
+            "href": "/marketplace/catalog",
+            "maxLines": 6
+          },
+          {
+            "href": "/marketplace/auctions",
+            "maxLines": 6
+          },
+          {
+            "href": "/marketplace/healthcare",
+            "maxLines": 6
+          }
+        ]
+      },
+      {
+        "label": "Marketplace",
+        "href": "/marketplace",
+        "children": [
+          {
+            "label": "Fixed-Price Retail & Digital",
+            "href": "/marketplace/catalog"
+          },
+          {
+            "label": "eBay-Style BTC Auctions",
+            "href": "/marketplace/auctions"
+          },
+          {
+            "label": "Chiropractic, Acupuncture & TCM",
+            "href": "/marketplace/healthcare"
+          },
+          {
+            "label": "Supplements & Chinese Herbs",
+            "href": "/marketplace/herbs-supplements"
+          },
+          {
+            "label": "On-Demand L402 Streams",
+            "href": "/marketplace/streams"
+          },
+          {
+            "label": "2-of-3 Escrow & Settlement",
+            "href": "/marketplace/escrow"
+          }
+        ]
+      },
+      {
+        "label": "Documentation",
+        "href": "/docs",
+        "children": [
+          {
+            "href": "/docs/architecture"
+          },
+          {
+            "href": "/docs/tcm-compliance"
+          },
+          {
+            "href": "/api/v1"
+          }
+        ]
+      },
+      {
+        "label": "Sign Up",
+        "href": "/sign-up",
+        "children": [
+          {
+            "href": "/sign-up/pricing"
+          },
+          {
+            "href": "/sign-up/register"
+          },
+          {
+            "divider": true
+          },
+          {
+            "href": "/sign-up/privacy-policy"
+          },
+          {
+            "href": "/sign-up/term-of-use"
+          },
+          {
+            "href": "/sign-up/disclaimer"
+          }
+        ]
+      }
+    ]
+  },
+  "corpDocs": {
+    "apiOrigin": "https://api.okaneda.com",
+    "tocHeading": "On this page",
+    "editBaseUrl": "https://github.com/okaneda/portal/edit/main/portal",
+    "editLabel": "[edit]",
+    "sections": [
+      {
+        "title": "Documentation",
+        "href": "/docs",
+        "navItems": [
+          {
+            "label": "Bitcoin Escrow & L402 Architecture",
+            "href": "/docs/architecture",
+            "defaultOpen": true,
+            "mdSrc": "content/marketplace/overview.md"
+          },
+          {
+            "label": "Auction HODL Bond Rules",
+            "href": "/docs/auction-rules",
+            "mdSrc": "content/auctions/rules.md"
+          },
+          {
+            "label": "Healthcare, HIPAA & TCM Herbal Standards",
+            "href": "/docs/tcm-compliance",
+            "mdSrc": "content/healthcare/tcm-compliance.md"
+          },
+          {
+            "label": "API v1.0",
+            "href": "/api/v1",
+            "specSrc": "api_v1.json",
+            "children": [
+              {
+                "label": "Overview",
+                "view": "markdown"
+              },
+              {
+                "label": "Auctions",
+                "tag": "auctions"
+              },
+              {
+                "label": "Scheduler",
+                "tag": "scheduler"
+              },
+              {
+                "label": "Escrow",
+                "tag": "escrow"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Sign Up",
+        "href": "/sign-up",
+        "navItems": [
+          {
+            "label": "Practitioner & Merchant Plans",
+            "href": "/sign-up/pricing",
+            "view": "corp-plans"
+          },
+          {
+            "label": "Credential & Storefront Onboarding",
+            "href": "/sign-up/register",
+            "view": "corp-signup"
+          },
+          {
+            "label": "Privacy Policy",
+            "href": "/sign-up/privacy-policy",
+            "view": "corp-policy",
+            "mdSrc": "content/sign-up/privacy-policy.md"
+          },
+          {
+            "label": "Terms of Use",
+            "href": "/sign-up/term-of-use",
+            "view": "corp-policy",
+            "mdSrc": "content/sign-up/term-of-use.md"
+          },
+          {
+            "label": "Clinical & Herbal Disclaimer",
+            "href": "/sign-up/disclaimer",
+            "view": "corp-policy",
+            "mdSrc": "content/sign-up/disclaimer.md"
+          }
+        ]
+      }
+    ]
+  },
+  "catalog": {
+    "items": [
+      {
+        "id": "itm-node-01",
+        "sku": "HW-TAPROOT-NODE",
+        "title": "Sovereign Bitcoin + LND Hardware Node (8TB NVMe)",
+        "category": "tangible_retail",
+        "mode": "fixed_price",
+        "fiatPrice": 640,
+        "seller": "FujiCompute Hardware",
+        "deliveryType": "tracked_carrier"
+      },
+      {
+        "id": "itm-dig-02",
+        "sku": "SW-PSBT-SDK",
+        "title": "Enterprise Taproot 2-of-3 Multi-Sig Accounting Dataset & CLI License",
+        "category": "digital_asset",
+        "mode": "fixed_price",
+        "fiatPrice": 120,
+        "seller": "SatoshiLabs Ops",
+        "deliveryType": "atomic_hodl_payload"
+      },
+      {
+        "id": "itm-tcm-03",
+        "sku": "TCM-XIAO-YAO-88",
+        "title": "Organic Xiao Yao San Granules (Bupleurum & Peony Formula, 200g)",
+        "latinBinomial": "Bupleurum chinense, Paeonia lactiflora, Angelica sinensis",
+        "category": "wellness_consumable",
+        "mode": "fixed_price",
+        "fiatPrice": 48,
+        "lotId": "LOT-TCM-2026-88",
+        "coaVerified": true,
+        "refillIntervalDays": 30,
+        "seller": "Golden Meridian Dispensary",
+        "deliveryType": "lot_tracked_carrier"
+      },
+      {
+        "id": "itm-sup-04",
+        "sku": "SUP-MAG-GLYC-14",
+        "title": "Chelated Magnesium Bisglycinate + Active B-Complex (120 Capsules)",
+        "category": "wellness_consumable",
+        "mode": "fixed_price",
+        "fiatPrice": 36,
+        "lotId": "LOT-SUP-2026-14",
+        "coaVerified": true,
+        "refillIntervalDays": 30,
+        "seller": "Pacific Spine & Wellness",
+        "deliveryType": "lot_tracked_carrier"
+      }
+    ],
+    "auctions": [
+      {
+        "id": "auc-watch-01",
+        "title": "1969 Chronograph Mechanical Collector Grade (Box & Papers)",
+        "currentBidFiat": 4850,
+        "reserveMet": true,
+        "minIncrementFiat": 100,
+        "endsAtIso": "2027-01-03T20:00:00Z",
+        "bidCount": 14,
+        "liveStreamChannelId": "chn-live-auc-01"
+      },
+      {
+        "id": "auc-clinic-02",
+        "title": "Refurbished Chiropractic Drop-Table & Electro-Acupuncture Stimulator Suite",
+        "currentBidFiat": 1950,
+        "reserveMet": false,
+        "minIncrementFiat": 50,
+        "endsAtIso": "2027-01-05T18:30:00Z",
+        "bidCount": 7,
+        "liveStreamChannelId": ""
+      }
+    ],
+    "practitioners": [
+      {
+        "id": "prac-dc-01",
+        "name": "Dr. Kenji Takahashi, D.C.",
+        "specialty": "Cervical/Lumbar Chiropractic Adjustment & Postural Rehab",
+        "credentialId": "CA-DC-34910",
+        "verified": true,
+        "sessionFiat": 115,
+        "durationMinutes": 45,
+        "recommendedSkus": [
+          "SUP-MAG-GLYC-14"
+        ],
+        "slots": [
+          "2027-01-02T10:00",
+          "2027-01-02T14:30",
+          "2027-01-03T11:00"
+        ]
+      },
+      {
+        "id": "prac-lac-02",
+        "name": "Mei-Ling Zhou, L.Ac., Dipl. O.M.",
+        "specialty": "Meridian Acupuncture, Tongue/Pulse Telehealth & Custom Chinese Herbs",
+        "credentialId": "CA-LAC-19824",
+        "verified": true,
+        "sessionFiat": 130,
+        "durationMinutes": 60,
+        "recommendedSkus": [
+          "TCM-XIAO-YAO-88",
+          "SUP-MAG-GLYC-14"
+        ],
+        "slots": [
+          "2027-01-02T09:30",
+          "2027-01-02T16:00",
+          "2027-01-04T13:00"
+        ]
+      }
+    ],
+    "streams": [
+      {
+        "id": "stm-tcm-masterclass",
+        "channelId": "chn-tcm-01",
+        "title": "Clinical Meridian Point Location & Seasonal Herbal Formulation (4K VOD)",
+        "creator": "Mei-Ling Zhou, L.Ac.",
+        "satsPerMinute": 45,
+        "isLive": false
+      },
+      {
+        "id": "stm-live-auction",
+        "channelId": "chn-live-auc-01",
+        "title": "Live Horology & Bullion Showcase \u2014 Real-Time Satoshi Bidding",
+        "creator": "Okaneda Verified Vault",
+        "satsPerMinute": 20,
+        "isLive": true
+      }
+    ]
+  }
+}
