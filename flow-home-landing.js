@@ -39,6 +39,7 @@ export class FlowHomeLanding extends LitElement {
         return html`
             <section class="okn-hero">
                 <div class="container">
+                    ${brand.logoSrc ? html`<div><img src="${brand.logoSrc}" alt="${brand.logoAlt || 'Okaneda.com'}" class="okn-hero-logo" /></div>` : nothing}
                     <div class="okn-eyebrow">${brand.campaignTag}</div>
                     <h1>${home.heroTitle}</h1>
                     <p class="lead">${home.heroSubtitle}</p>

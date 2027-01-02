@@ -10,3 +10,5 @@ This archive contains the modular Lit portal template styled after **"お金が�
 - `content/**/*.md` — Externalized Markdown documentation (`marketplace/`, `auctions/`, `real-estates/`, `healthcare/`, `sign-up/`)
 - `scripts/dev.json` & `scripts/prod.json` — Externalized configuration, i18n, roles, business rules, resources, and catalog
 - `disty/scripts/portal-webui/webpack.ui.js` — Single-entry Webpack bundler (`corp-portal.min.js`)
+
+- `assets/okaneda-logo.png` & `assets/okaneda-mark.svg` — Two-tone Deep Indigo (`#1A237E`) & Bitcoin Amber (`#F7931A`) Okaneda (money farm) business logo and navbar mark

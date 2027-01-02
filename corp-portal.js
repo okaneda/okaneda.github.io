@@ -91,6 +91,7 @@ export class CorpPortal extends LitElement {
                             class="okn-brand"
                             href="#/home"
                             @click="${(e) => { e.preventDefault(); this._navigate('/home'); }}">
+                            ${brand.markSrc ? html`<img src="${brand.markSrc}" alt="${brand.logoAlt || header.brandLabel}" class="okn-brand-mark" />` : ""}
                             <span>${brand.jpTitle || header.brandLabel}</span>
                             <span class="okn-brand-sub">${brand.enSubtitle}</span>
                         </a>
@@ -162,7 +163,10 @@ export class CorpPortal extends LitElement {
 
                 <footer class="okn-footer">
                     <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
-                        <span>${header.copyright}</span>
+                        <div class="d-flex align-items-center gap-2">
+                            ${brand.markSrc ? html`<img src="${brand.markSrc}" alt="${brand.logoAlt || header.brandLabel}" class="okn-footer-logo" />` : ""}
+                            <span>${header.copyright}</span>
+                        </div>
                         <div class="d-flex gap-3">
                             <a href="#/about/vision" class="text-decoration-none text-secondary" @click="${(e) => { e.preventDefault(); this._navigate('/about/vision'); }}">${brand.footerLinks?.vision || 'Vision'}</a>
                             <a href="#/about/investor-relation" class="text-decoration-none text-secondary" @click="${(e) => { e.preventDefault(); this._navigate('/about/investor-relation'); }}">${brand.footerLinks?.investor || 'Investor Relations'}</a>

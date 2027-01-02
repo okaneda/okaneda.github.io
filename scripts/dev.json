@@ -60,7 +60,10 @@
         "investor": "Investor Relations",
         "privacy": "Privacy Policy",
         "terms": "Terms of Use"
-      }
+      },
+      "logoSrc": "./assets/okaneda-logo.png",
+      "markSrc": "./assets/okaneda-mark.svg",
+      "logoAlt": "Okaneda.com — お金が入る、あなたへ。"
     },
     "home": {
       "heroTitle": "Every dream begins by growing money",
@@ -996,7 +999,10 @@
             "investor": "IR情報",
             "privacy": "プライバシーポリシー",
             "terms": "利用規約"
-          }
+          },
+          "logoSrc": "./assets/okaneda-logo.png",
+          "markSrc": "./assets/okaneda-mark.svg",
+          "logoAlt": "お金が入る、あなたへ。 — Okaneda.com"
         },
         "home": {
           "heroTitle": "お金を育てることから、すべての夢が始まる",
