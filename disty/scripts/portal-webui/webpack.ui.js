@@ -1,8 +1,8 @@
 /**
  * @file webpack.ui.js
  * @purpose Production Webpack configuration for bundling the Okaneda.com Portal UI.
- * @summary Bundles `portal/corp-portal.js` (including reused `corp-*`, `streaming-*`,
- *          modular `portal/util/*`, and `flow-*` Lit components) into `corp-portal.min.js`,
+ * @summary Bundles `corp-portal.js` (including reused `corp-*`, `streaming-*`,
+ *          modular `util/*`, and `flow-*` Lit components) into `corp-portal.min.js`,
  *          mirroring the dev `index.html` import map across `ui`, `core/util`, and `pkg/*`.
  */
 
@@ -11,7 +11,7 @@ const webpack = require('webpack');
 
 module.exports = {
   entry: {
-    'corp-portal': path.resolve(__dirname, '../../../portal/corp-portal.js'),
+    'corp-portal': path.resolve(__dirname, '../../../corp-portal.js'),
   },
 
   output: {
@@ -21,8 +21,8 @@ module.exports = {
 
   resolve: {
     alias: {
-      'ui': path.resolve(__dirname, '../../../portal'),
-      'core/util': path.resolve(__dirname, '../../../portal/util'),
+      'ui': path.resolve(__dirname, '../../..'),
+      'core/util': path.resolve(__dirname, '../../../util'),
       'pkg/lit': 'lit',
       'pkg/bootstrap': 'bootstrap',
       'pkg/marked': 'marked',

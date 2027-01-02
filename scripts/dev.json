@@ -1,10 +1,11 @@
 {
   "meta": {
-    "appTitle": "Okaneda.com \u2014 Bitcoin-Native Marketplace",
+    "appTitle": "お金が入る、あなたへ。 — Okaneda.com",
     "canonicalUrl": "https://okaneda.com",
-    "defaultRoute": "/global-home",
+    "defaultRoute": "/home",
     "dashboardRoute": "/dashboard",
-    "pricingRoute": "/sign-up/pricing"
+    "pricingRoute": "/sign-up/pricing",
+    "defaultLang": "en"
   },
   "ui": {
     "currency": {
@@ -44,6 +45,207 @@
     },
     "disclaimers": {
       "herbal": "Statements regarding dietary supplements and traditional Chinese herbs have not been evaluated by regulatory agencies and are not intended to diagnose, treat, cure, or prevent disease."
+    },
+    "brand": {
+      "jpTitle": "お金が入る、あなたへ。",
+      "enSubtitle": "Okaneda.com",
+      "campaignTag": "お金が入る、あなたへ。 · BITCOIN-NATIVE MARKETPLACE",
+      "footerLinks": {
+        "vision": "Vision",
+        "investor": "Investor Relations",
+        "privacy": "Privacy Policy",
+        "terms": "Terms of Use"
+      }
+    },
+    "home": {
+      "heroTitle": "Every dream begins by growing money",
+      "heroSubtitle": "\"Every Dream Begins By Growing Money\" is a digital campaign focused on growing crypto assets. It provides education and tools for investing in cryptocurrencies, including insights, analysis, expert tips, and practical resources. Participants can develop the knowledge and skills needed to make informed investment decisions and achieve financial goals.",
+      "primaryCta": {
+        "label": "Explore Marketplace",
+        "href": "/marketplace/catalog"
+      },
+      "secondaryCta": {
+        "label": "Investor Relation & Vision",
+        "href": "/about/investor-relation"
+      },
+      "pillarsHeading": "Three Pillars of the Okaneda.com Ecosystem",
+      "pillars": [
+        {
+          "id": "assets",
+          "icon": "₿",
+          "title": "Assets",
+          "body": "Our portal makes investing in crypto assets easy and convenient. It offers advanced analytics, a user-friendly interface, and a secure platform, allowing you to grow your portfolio with ease. Join the crypto revolution today and start investing with our new portal!",
+          "ctaLabel": "Browse Assets & Catalog",
+          "href": "/marketplace/catalog"
+        },
+        {
+          "id": "market",
+          "icon": "⚡",
+          "title": "Market",
+          "body": "Stay ahead of the competition with our market insights and expert recommendations. We help you achieve your business goals and gain a competitive advantage. Don't fall behind in the ever-changing market - join us today and stay ahead of the curve!",
+          "ctaLabel": "Enter Live Auctions & Streams",
+          "href": "/marketplace/auctions"
+        },
+        {
+          "id": "growth",
+          "icon": "✦",
+          "title": "Growth",
+          "body": "Grow your crypto portfolio with ease using our proven methodology. We offer a customized approach, expert guidance, cutting-edge technology, and easy implementation to help you maximize your returns and achieve your financial goals. Join us today to start your journey to financial success!",
+          "ctaLabel": "Healthcare & Action Scheduler",
+          "href": "/marketplace/healthcare"
+        }
+      ],
+      "quickLinksHeading": "Direct Access Across All Product Lines",
+      "quickLinks": [
+        {
+          "label": "Fixed-Price Retail & Digital",
+          "href": "/marketplace/catalog",
+          "tag": "Grid Flow"
+        },
+        {
+          "label": "eBay-Style BTC Auctions",
+          "href": "/marketplace/auctions",
+          "tag": "Split-Pane"
+        },
+        {
+          "label": "Chiropractic, Acupuncture & TCM",
+          "href": "/marketplace/healthcare",
+          "tag": "Action Scheduler"
+        },
+        {
+          "label": "Supplements & Chinese Herbs",
+          "href": "/marketplace/herbs-supplements",
+          "tag": "COA Verified"
+        },
+        {
+          "label": "On-Demand L402 Streams",
+          "href": "/marketplace/streams",
+          "tag": "Sats/min"
+        },
+        {
+          "label": "2-of-3 Escrow & Settlement",
+          "href": "/marketplace/escrow",
+          "tag": "PSBT / HODL"
+        }
+      ]
+    },
+    "editorialPages": {
+      "/real-estates": {
+        "eyebrow": "REAL ESTATES · お金が入る、あなたへ。",
+        "title": "Real Estates & Property Settlement Portal",
+        "subtitle": "High-ticket tangible asset listings, rental yield workflows, and collaborative 2-of-3 Taproot Multi-Sig escrow.",
+        "cards": [
+          {
+            "title": "01a5b2b — Tokenized & Direct Bitcoin Property Showcase",
+            "body": "High-value real estate listings settled natively on Bitcoin using 2-of-3 collaborative PSBT escrow and verified title milestones.",
+            "ctaLabel": "Inspect Escrow Stepper",
+            "href": "/marketplace/escrow"
+          },
+          {
+            "title": "Rental Management Portal",
+            "body": "Automated recurring rent invoicing, maintenance Action Scheduler coordination, and transparent Satoshi settlement ledgers.",
+            "ctaLabel": "Open Settlement Ledger",
+            "href": "/marketplace/ledger"
+          }
+        ]
+      },
+      "/real-estates/01a5b2b": {
+        "eyebrow": "REAL ESTATES · LISTING 01A5B2B",
+        "title": "01a5b2b — High-Ticket Bitcoin Property Escrow",
+        "subtitle": "Settled via On-Chain 2-of-3 Taproot Multi-Sig PSBT with independent arbiter quorum.",
+        "cards": [
+          {
+            "title": "Collaborative 2-of-3 PSBT Protection",
+            "body": "Buyer, Seller, and Okaneda Arbiter hold independent keys. Funds release only upon verified closing documentation.",
+            "ctaLabel": "Launch Escrow Flow",
+            "href": "/marketplace/escrow"
+          }
+        ]
+      },
+      "/real-estates/rental-management-portal": {
+        "eyebrow": "REAL ESTATES · OPERATIONS",
+        "title": "Rental Management Portal",
+        "subtitle": "Scheduled rent collection, tenant Action Scheduler requests, and automated Bitcoin treasury accounting.",
+        "cards": [
+          {
+            "title": "Action Scheduler & Recurring Invoices",
+            "body": "Coordinate property inspections, maintenance appointments, and monthly Satoshi rent settlements in one workspace.",
+            "ctaLabel": "View Action Scheduler",
+            "href": "/marketplace/healthcare"
+          }
+        ]
+      },
+      "/about/vision": {
+        "eyebrow": "ABOUT · お金が入る、あなたへ。",
+        "title": "Vision — Every Dream Begins By Growing Money",
+        "subtitle": "Unifying global commerce, dynamic auctions, on-demand streams, and holistic healthcare on the Bitcoin monetary network.",
+        "cards": [
+          {
+            "title": "Zero Chargebacks, Pure Bitcoin Finality",
+            "body": "Bypassing traditional fiat rails eliminates friendly-fraud chargebacks while protecting buyers through time-locked HODL invoices and 2-of-3 multi-sig escrow.",
+            "ctaLabel": "Explore Marketplace",
+            "href": "/marketplace/catalog"
+          }
+        ]
+      },
+      "/about/investor-relation": {
+        "eyebrow": "ABOUT · INVESTOR RELATION",
+        "title": "Investor Relation — Business Model & Monetization",
+        "subtitle": "Multi-rail transaction fees across retail (3%), digital (4.5%), auctions (4%), high-ticket escrow (1.25%), L402 streams (7%), and clinic bookings (2.5%).",
+        "cards": [
+          {
+            "title": "Non-Custodial Revenue Engine",
+            "body": "Okaneda.com earns protocol-native routing and escrow coordination fees without taking custodial balance-sheet risk.",
+            "ctaLabel": "Inspect Escrow & Fee Flow",
+            "href": "/marketplace/escrow"
+          },
+          {
+            "title": "Five Integrated Product Lines",
+            "body": "eBay-style auctions, fixed-price retail & digital goods, L402 metered streaming, chiropractic/acupuncture scheduling, and COA-verified supplements & Chinese herbs.",
+            "ctaLabel": "Browse Live Catalog",
+            "href": "/marketplace/catalog"
+          }
+        ]
+      },
+      "/about/career": {
+        "eyebrow": "ABOUT · CAREER",
+        "title": "Careers at Okaneda.com",
+        "subtitle": "Build Bitcoin-native commerce, Lightning L402 infrastructure, and modular Lit web experiences.",
+        "cards": [
+          {
+            "title": "Protocol & Frontend Engineering",
+            "body": "We work with Taproot PSBTs, LND HODL invoices, WebRTC telehealth rooms, and Light-DOM Lit components.",
+            "ctaLabel": "View Documentation",
+            "href": "/marketplace/escrow"
+          }
+        ]
+      },
+      "/about/privacy-policy": {
+        "eyebrow": "LEGAL · PRIVACY POLICY",
+        "title": "Privacy Policy",
+        "subtitle": "Zero-knowledge health intake storage, minimal metadata retention, and non-custodial key sovereignty.",
+        "cards": [
+          {
+            "title": "Data Minimization & Clinical Privacy",
+            "body": "Practitioner consultations run over end-to-end encrypted WebRTC rooms aligned with HIPAA and GDPR privacy principles.",
+            "ctaLabel": "View Clinic Workspace",
+            "href": "/marketplace/healthcare"
+          }
+        ]
+      },
+      "/about/term-of-use": {
+        "eyebrow": "LEGAL · TERMS OF USE",
+        "title": "Terms of Use & Clinical Disclaimer",
+        "subtitle": "Non-custodial key responsibilities, auction HODL bond forfeiture rules, and DSHEA supplement disclaimers.",
+        "cards": [
+          {
+            "title": "Herbal & Supplement Compliance",
+            "body": "All traditional Chinese herbs and nutritional supplements require batch Certificates of Analysis (COA) and CITES screening.",
+            "ctaLabel": "Browse Verified Dispensary",
+            "href": "/marketplace/herbs-supplements"
+          }
+        ]
+      }
     }
   },
   "oracle": {
@@ -61,7 +263,9 @@
         "allowedFlows": [
           "catalog",
           "auctions",
-          "streams-preview"
+          "streams-preview",
+          "home",
+          "editorial"
         ],
         "canTransact": false,
         "dashboardTabs": []
@@ -74,7 +278,9 @@
           "clinic",
           "streams",
           "escrow",
-          "ledger"
+          "ledger",
+          "home",
+          "editorial"
         ],
         "canTransact": true,
         "dashboardTabs": [
@@ -91,7 +297,9 @@
         "allowedFlows": [
           "catalog",
           "escrow",
-          "ledger"
+          "ledger",
+          "home",
+          "editorial"
         ],
         "canTransact": true,
         "dashboardTabs": [
@@ -106,7 +314,9 @@
           "auctions",
           "streams",
           "escrow",
-          "ledger"
+          "ledger",
+          "home",
+          "editorial"
         ],
         "canTransact": true,
         "dashboardTabs": [
@@ -123,7 +333,9 @@
           "catalog",
           "streams",
           "escrow",
-          "ledger"
+          "ledger",
+          "home",
+          "editorial"
         ],
         "requiresCredential": true,
         "canTransact": true,
@@ -139,7 +351,9 @@
         "allowedFlows": [
           "streams",
           "catalog",
-          "ledger"
+          "ledger",
+          "home",
+          "editorial"
         ],
         "canTransact": true,
         "dashboardTabs": [
@@ -151,7 +365,9 @@
         "label": "Okaneda Escrow Arbiter",
         "allowedFlows": [
           "escrow",
-          "ledger"
+          "ledger",
+          "home",
+          "editorial"
         ],
         "canTransact": true,
         "dashboardTabs": [
@@ -200,6 +416,36 @@
       },
       "/marketplace/ledger": {
         "flow": "ledger"
+      },
+      "/home": {
+        "flow": "home"
+      },
+      "/global-home": {
+        "flow": "home"
+      },
+      "/real-estates": {
+        "flow": "editorial"
+      },
+      "/real-estates/01a5b2b": {
+        "flow": "editorial"
+      },
+      "/real-estates/rental-management-portal": {
+        "flow": "editorial"
+      },
+      "/about/vision": {
+        "flow": "editorial"
+      },
+      "/about/investor-relation": {
+        "flow": "editorial"
+      },
+      "/about/career": {
+        "flow": "editorial"
+      },
+      "/about/privacy-policy": {
+        "flow": "editorial"
+      },
+      "/about/term-of-use": {
+        "flow": "editorial"
       }
     },
     "escrowSteps": [
@@ -260,9 +506,9 @@
     }
   },
   "corpHeader": {
-    "brandLabel": "Okaneda.com",
+    "brandLabel": "お金が入る、あなたへ。",
     "baseUrl": "",
-    "copyright": "\u00a9 2026 Okaneda.com. Settled Natively on Bitcoin.",
+    "copyright": "© 2026 お金が入る、あなたへ。 · Okaneda.com. Settled Natively on Bitcoin.",
     "languages": [
       {
         "code": "en",
@@ -270,7 +516,7 @@
       },
       {
         "code": "ja",
-        "label": "\u65e5\u672c\u8a9e"
+        "label": "日本語"
       }
     ],
     "corpGlobal": [
@@ -284,27 +530,30 @@
     ],
     "navItems": [
       {
-        "label": "Global Home",
-        "href": "/global-home",
-        "view": "corp-global",
-        "sections": [
+        "label": "Home",
+        "href": "/home"
+      },
+      {
+        "label": "Real Estates",
+        "href": "/real-estates",
+        "children": [
           {
-            "href": "/marketplace/catalog",
-            "maxLines": 6
+            "label": "Overview",
+            "href": "/real-estates"
           },
           {
-            "href": "/marketplace/auctions",
-            "maxLines": 6
+            "label": "01a5b2b",
+            "href": "/real-estates/01a5b2b"
           },
           {
-            "href": "/marketplace/healthcare",
-            "maxLines": 6
+            "label": "Rental Management Portal",
+            "href": "/real-estates/rental-management-portal"
           }
         ]
       },
       {
         "label": "Marketplace",
-        "href": "/marketplace",
+        "href": "/marketplace/catalog",
         "children": [
           {
             "label": "Fixed-Price Retail & Digital",
@@ -333,41 +582,31 @@
         ]
       },
       {
-        "label": "Documentation",
-        "href": "/docs",
+        "label": "About",
+        "href": "/about/vision",
         "children": [
           {
-            "href": "/docs/architecture"
+            "label": "Vision",
+            "href": "/about/vision"
           },
           {
-            "href": "/docs/tcm-compliance"
+            "label": "Investor Relation",
+            "href": "/about/investor-relation"
           },
           {
-            "href": "/api/v1"
-          }
-        ]
-      },
-      {
-        "label": "Sign Up",
-        "href": "/sign-up",
-        "children": [
-          {
-            "href": "/sign-up/pricing"
-          },
-          {
-            "href": "/sign-up/register"
+            "label": "Career",
+            "href": "/about/career"
           },
           {
             "divider": true
           },
           {
-            "href": "/sign-up/privacy-policy"
+            "label": "Privacy Policy",
+            "href": "/about/privacy-policy"
           },
           {
-            "href": "/sign-up/term-of-use"
-          },
-          {
-            "href": "/sign-up/disclaimer"
+            "label": "Term of Use",
+            "href": "/about/term-of-use"
           }
         ]
       }
@@ -376,7 +615,7 @@
   "corpDocs": {
     "apiOrigin": "https://api.okaneda.com",
     "tocHeading": "On this page",
-    "editBaseUrl": "https://github.com/okaneda/portal/edit/main/portal",
+    "editBaseUrl": "https://github.com/okaneda/portal/edit/main",
     "editLabel": "[edit]",
     "sections": [
       {
@@ -581,11 +820,116 @@
       {
         "id": "stm-live-auction",
         "channelId": "chn-live-auc-01",
-        "title": "Live Horology & Bullion Showcase \u2014 Real-Time Satoshi Bidding",
+        "title": "Live Horology & Bullion Showcase — Real-Time Satoshi Bidding",
         "creator": "Okaneda Verified Vault",
         "satsPerMinute": 20,
         "isLive": true
       }
     ]
+  },
+  "i18n": {
+    "ja": {
+      "corpHeader": {
+        "copyright": "© 2026 お金が入る、あなたへ。 · Okaneda.com — Bitcoinネイティブ決済",
+        "navLabels": {
+          "/home": "ホーム",
+          "/real-estates": "不動産",
+          "/real-estates/01a5b2b": "01a5b2b",
+          "/real-estates/rental-management-portal": "賃貸管理ポータル",
+          "/marketplace": "マーケットプレイス",
+          "/marketplace/catalog": "固定価格リテール・デジタル",
+          "/marketplace/auctions": "eBay形式 BTC オークション",
+          "/marketplace/healthcare": "整体・鍼灸・中医学ケア",
+          "/marketplace/herbs-supplements": "サプリメント・漢方生薬",
+          "/marketplace/streams": "L402 オンデマンド配信",
+          "/marketplace/escrow": "2-of-3 エスクロー・決済",
+          "/about": "企業情報",
+          "/about/vision": "ビジョン",
+          "/about/investor-relation": "IR情報",
+          "/about/career": "採用情報",
+          "/about/privacy-policy": "プライバシーポリシー",
+          "/about/term-of-use": "利用規約"
+        }
+      },
+      "ui": {
+        "brand": {
+          "jpTitle": "お金が入る、あなたへ。",
+          "enSubtitle": "Okaneda.com — Bitcoinネイティブ・マーケットプレイス",
+          "campaignTag": "すべての夢は、お金を育てることから始まる",
+          "footerLinks": {
+            "vision": "ビジョン",
+            "investor": "IR情報",
+            "privacy": "プライバシーポリシー",
+            "terms": "利用規約"
+          }
+        },
+        "home": {
+          "heroTitle": "お金を育てることから、すべての夢が始まる",
+          "heroSubtitle": "暗号資産の成長、不動産ポートフォリオ、そして実物商品・eBay形式オークション・L402従量配信・Action Schedulerによるホリスティック医療を統合したBitcoin専用エコシステム。",
+          "primaryCta": {
+            "label": "マーケットプレイスを見る",
+            "href": "/marketplace/catalog"
+          },
+          "secondaryCta": {
+            "label": "IR情報・投資家向け資料",
+            "href": "/about/investor-relation"
+          },
+          "pillarsHeading": "プラットフォームの3つの柱",
+          "pillars": [
+            {
+              "icon": "₿",
+              "title": "資産（Assets）",
+              "body": "直感的なUI、高度な分析機能、そして2-of-3 TaprootマルチシグおよびLightning HODLによる非カストディアル決済でBitcoin資産を着実に運用・構築できます。",
+              "ctaLabel": "2-of-3 エスクローを確認",
+              "href": "/marketplace/escrow"
+            },
+            {
+              "icon": "⚖",
+              "title": "市場（Market）",
+              "body": "不動産管理、固定価格ショップ、Lightning入札保証金付きeBay形式オークション、L402従量配信、COA認証済み漢方・サプリメント市場へシームレスにアクセスできます。",
+              "ctaLabel": "オークションに参加",
+              "href": "/marketplace/auctions"
+            },
+            {
+              "icon": "✦",
+              "title": "成長（Growth）",
+              "body": "実証済みの資産運用メソッドとAction Schedulerによる整体・鍼灸・オンライン診療の予約、自動補充プログラムで長期的な健康と経済的成功を支援します。",
+              "ctaLabel": "ホリスティック医療を予約",
+              "href": "/marketplace/healthcare"
+            }
+          ],
+          "quickLinksHeading": "サービス・商品ライン一覧"
+        },
+        "controls": {
+          "roleSelectorLabel": "現在のロール",
+          "resourceStatusLabel": "ネットワーク・在庫リソース",
+          "buyNow": "Bitcoinで即時決済",
+          "placeBid": "HODL保証金をロックして入札",
+          "bookSlot": "Action Schedulerで予約",
+          "startStream": "L402 Satsで配信視聴",
+          "stopStream": "メーターを一時停止",
+          "openEscrow": "決済フローを確認",
+          "prescribeBundle": "漢方・サプリ定期補充をセット予約",
+          "verifyCredential": "施術者資格の認証を完了する",
+          "coSignPsbt": "2-of-3 PSBTに共同署名",
+          "releaseHodl": "配送確認・HODL解放",
+          "emptyState": "現在のロール・業務ルール・リソース状態に一致する項目がありません。"
+        },
+        "badges": {
+          "coaVerified": "COA・検査認証済み",
+          "hodlActive": "Lightning HODL 決済対応",
+          "multisigRequired": "2-of-3 マルチシグ PSBT",
+          "fallbackOnchain": "オンチェーン切替 (LND容量低下)",
+          "cdnDegraded": "音声/VODモード (ライブCDN混雑)"
+        },
+        "sections": {
+          "catalogHeading": "Bitcoinネイティブ商品・漢方ディスペンサリー",
+          "auctionHeading": "ダイナミック・オークション＆暗号化入札保証金",
+          "clinicHeading": "ホリスティック医療＆Action Schedulerワークスペース",
+          "streamHeading": "L402 従量課金オンデマンド配信",
+          "escrowHeading": "共同カストディ＆アトミック決済"
+        }
+      }
+    }
   }
 }

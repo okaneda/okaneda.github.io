@@ -9,6 +9,7 @@ const createInitialState = () => ({
     _session_id: '',
     _ds: {
         content: null,
+        activeLang: '',
         activeRole: '',
         credentialVerified: false,
         activeRoute: '',
@@ -45,8 +46,10 @@ export const updateSystemState = (patch = {}) => {
 
 export const resetSystemState = () => {
     const preservedContent = _state._ds?.content || null;
+    const preservedLang = _state._ds?.activeLang || '';
     _state = createInitialState();
     _state._ds.content = preservedContent;
+    _state._ds.activeLang = preservedLang;
     _state._ds.activeRole = preservedContent?.roles?.defaultRole || '';
     return _state;
 };

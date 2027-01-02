@@ -1,11 +1,11 @@
 /**
  * @file inori.js
  * @purpose Application bootstrap and unified API factory wiring content, Bitcoin rails,
- *          Action Scheduler, and 3-axis ACL into corp-*, streaming-*, and flow-* components.
+ *          Action Scheduler, i18n locale switching, and 3-axis ACL.
  */
 
 import { getSystemState, updateSystemState, resetSystemState } from 'core/util/state.js';
-import { loadPortalJson, contentAccessor } from 'core/util/content.js';
+import { loadPortalJson, contentAccessor, getActiveLang, setActiveLang } from 'core/util/content.js';
 import {
     fiatToSats,
     satsToBtc,
@@ -30,7 +30,9 @@ export const Inori = async (jsonUrl = './scripts/dev.json') => {
     return {
         env: {
             content: contentAccessor,
-            channels: () => contentAccessor.getCatalog().streams || []
+            channels: () => contentAccessor.getCatalog().streams || [],
+            lang: getActiveLang,
+            setLang: setActiveLang
         },
         acl: {
             activeRole: () => getSystemState()._ds.activeRole,

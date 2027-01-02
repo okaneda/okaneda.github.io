@@ -4,9 +4,9 @@ This archive contains the modular Lit portal template, externalized JSON configu
 
 ## Structure
 
-- `disty/scripts/portal-webui/webpack.ui.js` — Single-entry Webpack bundler (`corp-portal.min.js`)
-- `scripts/dev.json` & `scripts/prod.json` — Externalized configuration, UI copy, roles, business rules, resources, and catalog
-- `portal/index.html` & `portal/index.prod.html` — Dev and Prod SPA entry points
-- `portal/util/` — Functional utilities (`state.js`, `utils.js`, `content.js`, `bitcoin.js`, `acl.js`, `inori.js`)
-- `portal/flow-*.js` & `portal/corp-portal.js` — Lit flow-layout components
-- `portal/content/**/*.md` — Externalized Markdown documentation and legal policies
+- `disty/scripts/portal-webui/webpack.ui.js`— Single-entry Webpack bundler (`corp-portal.min.js`)
+- `scripts/dev.json`& `scripts/prod.json`— Externalized configuration, UI copy, roles, business rules, resources, and catalog
+- `index.html`& `index.prod.html`— Dev and Prod SPA entry points
+- `util/`— Functional utilities (`state.js`, `utils.js`, `content.js`, `bitcoin.js`, `acl.js`, `inori.js`)
+- `flow-*.js`& `corp-portal.js`— Lit flow-layout components
+- `content/**/*.md`— Externalized Markdown documentation and legal policies
