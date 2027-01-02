@@ -1,20 +1,20 @@
-# Real Estates & Property Asset Portal (`01a5b2b`)
+# Real Estates & okaneda.com Money Portal
 
-Okaneda.com extends its Bitcoin-native settlement architecture into **Real Estates**, pairing property investment analytics from the **Every Dream Begins By Growing Money** campaign with non-custodial 2-of-3 Multi-Sig PSBT escrow and Action-Scheduled closing workflows.
+Okaneda.com extends its Bitcoin-native settlement architecture into **Real Estates**, pairing the **okaneda.com Money Portal**—a rental property advertisement featuring an integrated video production UI—with non-custodial 2-of-3 Multi-Sig PSBT escrow and Action-Scheduled leasing workflows.
 
-## Bitcoin-Settled Property & Asset Listings
+## okaneda.com Money Portal (Rental Property Advertisement & Video Production UI)
 
-Prospective buyers, landlords, and property syndicates can evaluate listed properties—including flagship asset **`01a5b2b`**—with transparent Satoshi/BTC valuation alongside local fiat oracle benchmarks.
+Prospective tenants, landlords, and property investors can tour advertised rental properties through the **okaneda.com Money Portal**, which embeds `<streaming-channels>` video production showcases alongside transparent Satoshi/BTC lease valuation and local fiat oracle benchmarks.
 
-### 2-of-3 Taproot Multi-Sig Closing Escrow
-High-ticket property deposits, option fees, and purchase settlements use a collaborative 2-of-3 Partially Signed Bitcoin Transaction (PSBT) across:
-* **Buyer / Investor Key:** Held in the buyer's hardware or browser wallet.
-* **Seller / Property Owner Key:** Registered vendor settlement key.
-* **Okaneda Arbiter Key:** Neutral third-party key invoked only if title verification or inspection contingencies fail.
+### 2-of-3 Taproot Multi-Sig Security Deposit & Closing Escrow
+Rental security deposits, option fees, and property acquisition settlements use a collaborative 2-of-3 Partially Signed Bitcoin Transaction (PSBT) across:
+* **Tenant / Buyer Key:** Held in the tenant's or buyer's hardware or browser wallet.
+* **Landlord / Property Owner Key:** Registered property owner settlement key.
+* **Okaneda Arbiter Key:** Neutral third-party key invoked only if move-in inspection or title contingencies fail.
 
-### Action Scheduler Closing & Inspection Milestones
-The **Action Scheduler** coordinates property viewings, inspection windows, title sign-offs, and time-locked earnest-money releases without manual spreadsheet tracking.
+### Action Scheduler Viewings, Leases & Inspection Milestones
+The **Action Scheduler** coordinates property tour bookings, move-in/move-out inspection windows, recurring monthly Lightning rent invoicing, and time-locked deposit releases without manual spreadsheet tracking.
 
 ## Unified Marketplace Integration
 
-Real Estate listings share the same core settlement, oracle quote-lock, and portable Nostr reputation primitives as the unified **eBay-Style Marketplace & Auctions** engine, enabling both fixed-price property acquisitions and reserve-price property auctions.
+Real Estate listings and the **okaneda.com Money Portal** share the same core settlement, L402 streaming, oracle quote-lock, and portable Nostr reputation primitives as the unified **eBay-Style Marketplace & Auctions** engine, enabling both fixed-price rentals/acquisitions and reserve-price property auctions.

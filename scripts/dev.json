@@ -144,29 +144,16 @@
         "subtitle": "High-ticket tangible asset listings, rental yield workflows, and collaborative 2-of-3 Taproot Multi-Sig escrow.",
         "cards": [
           {
-            "title": "01a5b2b — Tokenized & Direct Bitcoin Property Showcase",
-            "body": "High-value real estate listings settled natively on Bitcoin using 2-of-3 collaborative PSBT escrow and verified title milestones.",
-            "ctaLabel": "Inspect Escrow Stepper",
-            "href": "/marketplace/escrow"
+            "title": "okaneda.com Money Portal — Rental Property & Video Production UI",
+            "body": "Featured rental property advertisement with embedded video production UI, L402 walkthrough streams, and 2-of-3 PSBT security deposit escrow.",
+            "ctaLabel": "Open Money Portal",
+            "href": "/real-estates/money-portal"
           },
           {
             "title": "Rental Management Portal",
             "body": "Automated recurring rent invoicing, maintenance Action Scheduler coordination, and transparent Satoshi settlement ledgers.",
             "ctaLabel": "Open Settlement Ledger",
             "href": "/marketplace/ledger"
-          }
-        ]
-      },
-      "/real-estates/01a5b2b": {
-        "eyebrow": "REAL ESTATES · LISTING 01A5B2B",
-        "title": "01a5b2b — High-Ticket Bitcoin Property Escrow",
-        "subtitle": "Settled via On-Chain 2-of-3 Taproot Multi-Sig PSBT with independent arbiter quorum.",
-        "cards": [
-          {
-            "title": "Collaborative 2-of-3 PSBT Protection",
-            "body": "Buyer, Seller, and Okaneda Arbiter hold independent keys. Funds release only upon verified closing documentation.",
-            "ctaLabel": "Launch Escrow Flow",
-            "href": "/marketplace/escrow"
           }
         ]
       },
@@ -251,6 +238,48 @@
             "body": "All traditional Chinese herbs and nutritional supplements require batch Certificates of Analysis (COA) and CITES screening.",
             "ctaLabel": "Browse Verified Dispensary",
             "href": "/marketplace/herbs-supplements"
+          }
+        ]
+      },
+      "/real-estates/money-portal": {
+        "eyebrow": "REAL ESTATES · OKANEDA.COM MONEY PORTAL",
+        "title": "okaneda.com Money Portal — Rental Property Advertisement & Video Production UI",
+        "subtitle": "Interactive rental property showcase featuring embedded video production UI, scheduled tour booking, and Bitcoin-native lease escrow.",
+        "videoProduction": {
+          "badge": "VIDEO PRODUCTION UI · RENTAL ADVERTISEMENT",
+          "title": "Property Tour & Video Production Stage",
+          "subtitle": "Streamed via <streaming-channels> with L402 / WebRTC media delivery and live Satoshi lease terms.",
+          "channelId": "chn-money-portal-01",
+          "streamHref": "/marketplace/streams",
+          "streamCtaLabel": "Open Full L402 Stream Theater",
+          "caption": "okaneda.com Money Portal — Embedded Video Production Showcase (Reused <streaming-channels> Component)",
+          "highlights": [
+            {
+              "label": "4K Walkthrough & Media Production",
+              "detail": "Multi-angle property advertisement rendered inside the portal's native video production UI."
+            },
+            {
+              "label": "Action Scheduler Tour & Lease",
+              "detail": "Book live virtual or in-person property viewings with automated Lightning deposit locks."
+            },
+            {
+              "label": "2-of-3 PSBT Security Deposit",
+              "detail": "Tenant, Landlord, and Okaneda Arbiter keys protect rental deposits without custodial holding."
+            }
+          ]
+        },
+        "cards": [
+          {
+            "title": "Collaborative 2-of-3 PSBT Lease & Deposit Escrow",
+            "body": "Tenant, Landlord, and Okaneda Arbiter hold independent keys. Security deposits and closing funds release only upon verified inspection milestones.",
+            "ctaLabel": "Launch Escrow Flow",
+            "href": "/marketplace/escrow"
+          },
+          {
+            "title": "Rental Management Portal & Monthly Lightning Rent",
+            "body": "Manage recurring Bitcoin rent invoices, maintenance Action Scheduler tickets, and transparent Satoshi settlement ledgers.",
+            "ctaLabel": "Open Rental Management Portal",
+            "href": "/real-estates/rental-management-portal"
           }
         ]
       }
@@ -457,9 +486,6 @@
       "/real-estates": {
         "flow": "editorial"
       },
-      "/real-estates/01a5b2b": {
-        "flow": "editorial"
-      },
       "/real-estates/rental-management-portal": {
         "flow": "editorial"
       },
@@ -511,6 +537,9 @@
       },
       "/docs/rental-management": {
         "flow": "docs"
+      },
+      "/real-estates/money-portal": {
+        "flow": "editorial"
       }
     },
     "escrowSteps": [
@@ -607,8 +636,8 @@
             "href": "/real-estates"
           },
           {
-            "label": "01a5b2b",
-            "href": "/real-estates/01a5b2b"
+            "label": "okaneda.com Money Portal",
+            "href": "/real-estates/money-portal"
           },
           {
             "label": "Rental Management Portal",
@@ -663,7 +692,7 @@
             "href": "/docs/auction-rules"
           },
           {
-            "label": "Real Estates & 01a5b2b",
+            "label": "Real Estates & Money Portal",
             "href": "/docs/real-estates"
           },
           {
@@ -744,7 +773,7 @@
             "mdSrc": "content/auctions/rules.md"
           },
           {
-            "label": "Real Estates & 01a5b2b Property Portal",
+            "label": "Real Estates & okaneda.com Money Portal",
             "href": "/docs/real-estates",
             "mdSrc": "content/real-estates/overview.md"
           },
@@ -944,15 +973,23 @@
         "creator": "Okaneda Verified Vault",
         "satsPerMinute": 20,
         "isLive": true
+      },
+      {
+        "id": "stm-money-portal",
+        "channelId": "chn-money-portal-01",
+        "title": "okaneda.com Money Portal — Rental Property Video Production Showcase",
+        "creator": "Okaneda Real Estates Studio",
+        "satsPerMinute": 15,
+        "isLive": false
       }
     ],
     "realEstates": [
       {
-        "id": "re-01a5b2b",
-        "code": "01a5b2b",
-        "title": "Property Asset 01a5b2b — Bitcoin-Settled Commercial & Residential Unit",
-        "mode": "2-of-3 PSBT Escrow / Auction",
-        "fiatPrice": 385000,
+        "id": "re-money-portal",
+        "code": "MONEY-PORTAL",
+        "title": "okaneda.com Money Portal — Rental Property Advertisement & Video Production Showcase",
+        "mode": "Video Production UI + 2-of-3 PSBT / Action Scheduler",
+        "fiatPrice": 2800,
         "escrowType": "onchain_psbt_2of3"
       },
       {
@@ -972,7 +1009,6 @@
         "navLabels": {
           "/home": "ホーム",
           "/real-estates": "不動産",
-          "/real-estates/01a5b2b": "01a5b2b",
           "/real-estates/rental-management-portal": "賃貸管理ポータル",
           "/marketplace": "マーケットプレイス",
           "/marketplace/catalog": "固定価格リテール・デジタル",
@@ -986,7 +1022,8 @@
           "/about/investor-relation": "IR情報",
           "/about/career": "採用情報",
           "/about/privacy-policy": "プライバシーポリシー",
-          "/about/term-of-use": "利用規約"
+          "/about/term-of-use": "利用規約",
+          "/real-estates/money-portal": "okaneda.com Money Portal（賃貸・映像広告）"
         }
       },
       "ui": {
