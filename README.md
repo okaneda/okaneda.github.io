@@ -1,14 +1,12 @@
 # Okaneda.com — Modular Lit Portal Template
 
-This archive contains the modular Lit portal template, externalized JSON configurations, functional utilities, flow-layout components, Markdown documentation, and production Webpack configuration for **Okaneda.com**.
+This archive contains the modular Lit portal template styled after **"お金が入る、あなたへ。"** with live English/日本語 switching, a unified **eBay-Style Marketplace & Auctions** hub, **Real Estates & Rental Management Portal** content, and dynamic Markdown rendering.
 
 ## Structure
 
-- `disty/scripts/portal-webui/webpack.ui.js`— Single-entry Webpack bundler (`corp-portal.min.js`)
-- `scripts/dev.json`& `scripts/prod.json`— Externalized configuration, UI copy, roles, business rules, resources, and catalog
-- `index.html`& `index.prod.html`— Dev and Prod SPA entry points
-- `util/`— Functional utilities (`state.js`, `utils.js`, `content.js`, `bitcoin.js`, `acl.js`, `inori.js`)
-- `flow-*.js`& `corp-portal.js`— Lit flow-layout components
-- `content/**/*.md`— Externalized Markdown documentation and legal policies
-
-- `corp-markdown.js`, `corp-toc.js`, `flow-docs-viewer.js` — Reusable Light-DOM Lit components for fetching, sanitizing, styling, and navigating Markdown documentation and legal policies
+- `index.html` & `index.prod.html` — Dev and Prod SPA entry points at root
+- `corp-portal.js`, `flow-*.js`, `corp-markdown.js`, `corp-toc.js` — Reusable Lit flow-layout and Markdown components
+- `util/` — Functional utilities (`state.js`, `utils.js`, `content.js`, `bitcoin.js`, `acl.js`, `inori.js`)
+- `content/**/*.md` — Externalized Markdown documentation (`marketplace/`, `auctions/`, `real-estates/`, `healthcare/`, `sign-up/`)
+- `scripts/dev.json` & `scripts/prod.json` — Externalized configuration, i18n, roles, business rules, resources, and catalog
+- `disty/scripts/portal-webui/webpack.ui.js` — Single-entry Webpack bundler (`corp-portal.min.js`)

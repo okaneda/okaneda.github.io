@@ -44,7 +44,9 @@
       "auctionHeading": "Dynamic Auctions & Cryptographic Bid Bonds",
       "clinicHeading": "Holistic Healthcare & Action Scheduler Workspace",
       "streamHeading": "L402 Metered On-Demand Streams",
-      "escrowHeading": "Collaborative Custody & Atomic Settlement"
+      "escrowHeading": "Collaborative Custody & Atomic Settlement",
+      "marketplaceHubEyebrow": "Unified eBay-Style Bitcoin Marketplace",
+      "marketplaceHubHeading": "Marketplace & Dynamic Auctions"
     },
     "disclaimers": {
       "herbal": "Statements regarding dietary supplements and traditional Chinese herbs have not been evaluated by regulatory agencies and are not intended to diagnose, treat, cure, or prevent disease."
@@ -249,7 +251,25 @@
           }
         ]
       }
-    }
+    },
+    "marketplaceTabs": [
+      {
+        "id": "all",
+        "label": "All Listings (eBay-Style)"
+      },
+      {
+        "id": "buy_now",
+        "label": "Buy It Now (Fixed Price)"
+      },
+      {
+        "id": "auctions",
+        "label": "Timed & Live Auctions"
+      },
+      {
+        "id": "herbs",
+        "label": "Supplements & Chinese Herbs"
+      }
+    ]
   },
   "oracle": {
     "fiatCode": "USD",
@@ -392,20 +412,25 @@
       "auctionFinal": 0.04,
       "highTicketEscrow": 0.0125,
       "streamRouting": 0.07,
-      "clinicBooking": 0.025
+      "clinicBooking": 0.025,
+      "realEstateEscrow": 0.0125,
+      "rentalManagement": 0.02
     },
     "flowRouting": {
       "/marketplace/catalog": {
-        "flow": "catalog",
+        "flow": "marketplace",
+        "defaultTab": "buy_now",
         "categoryFilter": "all"
       },
       "/marketplace/herbs-supplements": {
-        "flow": "catalog",
+        "flow": "marketplace",
+        "defaultTab": "herbs",
         "categoryFilter": "wellness_consumable",
         "requireCoa": true
       },
       "/marketplace/auctions": {
-        "flow": "auctions"
+        "flow": "marketplace",
+        "defaultTab": "auctions"
       },
       "/marketplace/healthcare": {
         "flow": "clinic",
@@ -472,6 +497,16 @@
         "flow": "docs"
       },
       "/about/disclaimer": {
+        "flow": "docs"
+      },
+      "/marketplace": {
+        "flow": "marketplace",
+        "defaultTab": "all"
+      },
+      "/docs/real-estates": {
+        "flow": "docs"
+      },
+      "/docs/rental-management": {
         "flow": "docs"
       }
     },
@@ -579,15 +614,19 @@
         ]
       },
       {
-        "label": "Marketplace",
-        "href": "/marketplace/catalog",
+        "label": "Marketplace & Auctions",
+        "href": "/marketplace",
         "children": [
           {
-            "label": "Fixed-Price Retail & Digital",
+            "label": "All Marketplace (eBay-Style)",
+            "href": "/marketplace"
+          },
+          {
+            "label": "Buy It Now (Retail & Digital)",
             "href": "/marketplace/catalog"
           },
           {
-            "label": "eBay-Style BTC Auctions",
+            "label": "Timed & Live BTC Auctions",
             "href": "/marketplace/auctions"
           },
           {
@@ -613,7 +652,7 @@
         "href": "/docs/architecture",
         "children": [
           {
-            "label": "Bitcoin Escrow & L402 Architecture",
+            "label": "Unified Marketplace & Escrow",
             "href": "/docs/architecture"
           },
           {
@@ -621,7 +660,15 @@
             "href": "/docs/auction-rules"
           },
           {
-            "label": "Healthcare & TCM Herbal Standards",
+            "label": "Real Estates & 01a5b2b",
+            "href": "/docs/real-estates"
+          },
+          {
+            "label": "Rental Management Portal",
+            "href": "/docs/rental-management"
+          },
+          {
+            "label": "Healthcare & TCM Standards",
             "href": "/docs/tcm-compliance"
           },
           {
@@ -683,7 +730,7 @@
         "href": "/docs",
         "navItems": [
           {
-            "label": "Bitcoin Escrow & L402 Architecture",
+            "label": "Unified eBay-Style Marketplace & Escrow",
             "href": "/docs/architecture",
             "defaultOpen": true,
             "mdSrc": "content/marketplace/overview.md"
@@ -692,6 +739,16 @@
             "label": "Auction HODL Bond Rules",
             "href": "/docs/auction-rules",
             "mdSrc": "content/auctions/rules.md"
+          },
+          {
+            "label": "Real Estates & 01a5b2b Property Portal",
+            "href": "/docs/real-estates",
+            "mdSrc": "content/real-estates/overview.md"
+          },
+          {
+            "label": "Rental Management Portal",
+            "href": "/docs/rental-management",
+            "mdSrc": "content/real-estates/rental-management.md"
           },
           {
             "label": "Healthcare, HIPAA & TCM Herbal Standards",
@@ -885,6 +942,24 @@
         "satsPerMinute": 20,
         "isLive": true
       }
+    ],
+    "realEstates": [
+      {
+        "id": "re-01a5b2b",
+        "code": "01a5b2b",
+        "title": "Property Asset 01a5b2b — Bitcoin-Settled Commercial & Residential Unit",
+        "mode": "2-of-3 PSBT Escrow / Auction",
+        "fiatPrice": 385000,
+        "escrowType": "onchain_psbt_2of3"
+      },
+      {
+        "id": "re-rental-01",
+        "code": "RENTAL-PORTAL",
+        "title": "Managed Lease Unit — Automated Lightning Rent & Deposit Escrow",
+        "mode": "Action Scheduler Monthly",
+        "fiatPrice": 2400,
+        "escrowType": "lightning_hodl"
+      }
     ]
   },
   "i18n": {
@@ -990,8 +1065,28 @@
           "auctionHeading": "ダイナミック・オークション＆暗号化入札保証金",
           "clinicHeading": "ホリスティック医療＆Action Schedulerワークスペース",
           "streamHeading": "L402 従量課金オンデマンド配信",
-          "escrowHeading": "共同カストディ＆アトミック決済"
-        }
+          "escrowHeading": "共同カストディ＆アトミック決済",
+          "marketplaceHubEyebrow": "統合eBay型ビットコインマーケットプレイス",
+          "marketplaceHubHeading": "マーケットプレイス＆ライブオークション"
+        },
+        "marketplaceTabs": [
+          {
+            "id": "all",
+            "label": "すべて表示（eBay型）"
+          },
+          {
+            "id": "buy_now",
+            "label": "今すぐ購入（固定価格）"
+          },
+          {
+            "id": "auctions",
+            "label": "タイム＆ライブオークション"
+          },
+          {
+            "id": "herbs",
+            "label": "サプリメント・漢方薬"
+          }
+        ]
       },
       "corpDocs": {
         "tocHeading": "このページの内容"

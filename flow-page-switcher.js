@@ -8,8 +8,7 @@ import { LitElement, html, nothing } from 'pkg/lit';
 import 'ui/flow-home-landing.js';
 import 'ui/flow-editorial-page.js';
 import 'ui/flow-docs-viewer.js';
-import 'ui/flow-catalog-grid.js';
-import 'ui/flow-auction-stage.js';
+import 'ui/flow-marketplace-hub.js';
 import 'ui/flow-escrow-stepper.js';
 import 'ui/flow-clinic-workspace.js';
 import 'ui/flow-stream-theater.js';
@@ -124,24 +123,17 @@ export class FlowPageSwitcher extends LitElement {
                         .context="${ctx}">
                     </flow-docs-viewer>
                 `;
+            case 'marketplace':
             case 'catalog':
-                return html`
-                    <div class="container py-3">
-                        <flow-catalog-grid
-                            .inori="${this.inori}"
-                            .context="${ctx}"
-                            @open-escrow="${() => this._navigate('/marketplace/escrow')}">
-                        </flow-catalog-grid>
-                    </div>
-                `;
             case 'auctions':
                 return html`
                     <div class="container py-3">
-                        <flow-auction-stage
+                        <flow-marketplace-hub
                             .inori="${this.inori}"
                             .context="${ctx}"
+                            @open-escrow="${() => this._navigate('/marketplace/escrow')}"
                             @open-stream="${() => this._navigate('/marketplace/streams')}">
-                        </flow-auction-stage>
+                        </flow-marketplace-hub>
                     </div>
                 `;
             case 'clinic':
