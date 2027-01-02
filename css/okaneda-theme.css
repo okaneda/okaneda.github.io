@@ -1,0 +1,436 @@
+/* Okaneda.com — "お金が入る、あなたへ。" Google Sites Editorial & Bitcoin-Native Theme */
+:root {
+  --okn-bg: #ffffff;
+  --okn-surface: #f8f9fa;
+  --okn-surface-hover: #f1f3f4;
+  --okn-border: #dadce0;
+  --okn-ink: #202124;
+  --okn-ink-muted: #5f6368;
+  --okn-accent: #1a237e;
+  --okn-accent-blue: #1a73e8;
+  --okn-btc: #f7931a;
+  --okn-verified: #0f9d58;
+  --okn-radius: 12px;
+  --okn-shadow-sm: 0 1px 2px 0 rgba(60, 64, 67, 0.08), 0 1px 3px 1px rgba(60, 64, 67, 0.05);
+  --okn-shadow-md: 0 4px 16px rgba(32, 33, 36, 0.08);
+}
+
+html, body {
+  background-color: var(--okn-bg);
+  color: var(--okn-ink);
+  font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.65;
+}
+
+/* Sticky Google-Sites-style Top Navigation */
+.okn-navbar {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--okn-border);
+  min-height: 64px;
+  z-index: 1030;
+}
+
+.okn-brand {
+  color: var(--okn-ink) !important;
+  font-weight: 600;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.okn-brand-sub {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--okn-ink-muted);
+  border-left: 1px solid var(--okn-border);
+  padding-left: 0.5rem;
+}
+
+.okn-nav-link {
+  color: var(--okn-ink-muted) !important;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.45rem 0.85rem !important;
+  border-radius: 8px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  cursor: pointer;
+}
+
+.okn-nav-link:hover,
+.okn-nav-link.active {
+  color: var(--okn-ink) !important;
+  background-color: var(--okn-surface-hover);
+}
+
+.okn-nav-link.active {
+  font-weight: 600;
+  color: var(--okn-accent-blue) !important;
+}
+
+.dropdown-menu.okn-dropdown {
+  border: 1px solid var(--okn-border);
+  border-radius: 10px;
+  box-shadow: var(--okn-shadow-md);
+  padding: 0.4rem;
+  min-width: 240px;
+}
+
+.dropdown-menu.okn-dropdown .dropdown-item {
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: var(--okn-ink);
+  padding: 0.45rem 0.75rem;
+}
+
+.dropdown-menu.okn-dropdown .dropdown-item:hover {
+  background-color: var(--okn-surface);
+  color: var(--okn-accent-blue);
+}
+
+/* Hero Banner ("Every dream begins by growing money") */
+.okn-hero {
+  background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--okn-border);
+  padding: 4.5rem 1.5rem 4rem;
+  text-align: center;
+}
+
+.okn-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--okn-accent);
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 1.25rem;
+}
+
+.okn-hero h1 {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--okn-ink);
+  max-width: 760px;
+  margin: 0 auto 1.25rem;
+}
+
+.okn-hero p.lead {
+  font-size: 1.05rem;
+  color: var(--okn-ink-muted);
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  line-height: 1.75;
+}
+
+/* Section & Card Surfaces */
+.okn-band-alt {
+  background-color: var(--okn-surface);
+  border-top: 1px solid var(--okn-border);
+  border-bottom: 1px solid var(--okn-border);
+}
+
+.okn-card {
+  background: var(--okn-bg);
+  border: 1px solid var(--okn-border) !important;
+  border-radius: var(--okn-radius) !important;
+  box-shadow: var(--okn-shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.okn-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--okn-shadow-md);
+}
+
+.okn-pillar-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.15rem;
+  background: #f1f3f4;
+  color: var(--okn-accent);
+  margin-bottom: 1rem;
+}
+
+/* Role & Resource Bar */
+.okn-control-bar {
+  background: var(--okn-surface);
+  border: 1px solid var(--okn-border);
+  border-radius: var(--okn-radius);
+  padding: 0.75rem 1rem;
+}
+
+/* Buttons & Badges */
+.btn-okn-primary {
+  background-color: var(--okn-accent);
+  border-color: var(--okn-accent);
+  color: #ffffff;
+  font-weight: 500;
+  border-radius: 8px;
+}
+
+.btn-okn-primary:hover {
+  background-color: #11195c;
+  border-color: #11195c;
+  color: #ffffff;
+}
+
+.btn-okn-btc {
+  background-color: var(--okn-btc);
+  border-color: var(--okn-btc);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.btn-okn-btc:hover {
+  background-color: #df8111;
+  border-color: #df8111;
+  color: #ffffff;
+}
+
+.badge-okn-btc {
+  background-color: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+  font-weight: 600;
+}
+
+.badge-okn-verified {
+  background-color: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+  font-weight: 600;
+}
+
+.okn-footer {
+  background-color: var(--okn-surface);
+  border-top: 1px solid var(--okn-border);
+  color: var(--okn-ink-muted);
+}
+
+
+/* Documentation Sidebar & Table of Contents Rail */
+.okn-docs-sidebar {
+  background: var(--okn-surface);
+  border: 1px solid var(--okn-border);
+  border-radius: var(--okn-radius);
+  padding: 1.15rem;
+  position: sticky;
+  top: 84px;
+}
+
+.okn-docs-section-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--okn-ink-muted);
+  margin-bottom: 0.5rem;
+  padding-left: 0.6rem;
+}
+
+.okn-docs-link {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--okn-ink-muted);
+  text-decoration: none;
+  padding: 0.42rem 0.65rem;
+  border-radius: 8px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.okn-docs-link:hover {
+  background-color: var(--okn-surface-hover);
+  color: var(--okn-ink);
+}
+
+.okn-docs-link.active {
+  background-color: #eef2ff;
+  color: var(--okn-accent);
+  font-weight: 600;
+}
+
+.okn-toc-rail {
+  position: sticky;
+  top: 84px;
+  border-left: 2px solid var(--okn-border);
+  padding-left: 1rem;
+}
+
+.okn-toc-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--okn-ink-muted);
+  margin-bottom: 0.65rem;
+}
+
+.okn-toc-link {
+  font-size: 0.825rem;
+  color: var(--okn-ink-muted);
+  text-decoration: none;
+  padding: 0.2rem 0;
+  line-height: 1.4;
+}
+
+.okn-toc-link:hover {
+  color: var(--okn-accent-blue);
+}
+
+.okn-toc-sub {
+  padding-left: 0.85rem;
+  font-size: 0.785rem;
+}
+
+/* Styled Markdown Editorial Typography */
+.okn-markdown {
+  color: var(--okn-ink);
+  font-size: 0.975rem;
+  line-height: 1.75;
+}
+
+.okn-markdown h1,
+.okn-markdown h2,
+.okn-markdown h3,
+.okn-markdown h4 {
+  color: var(--okn-ink);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  scroll-margin-top: 84px;
+}
+
+.okn-markdown h1 {
+  font-size: 1.75rem;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--okn-border);
+}
+
+.okn-markdown h2 {
+  font-size: 1.3rem;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--okn-surface-hover);
+}
+
+.okn-markdown h3 {
+  font-size: 1.075rem;
+  font-weight: 600;
+  color: var(--okn-accent);
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.okn-markdown p {
+  margin-bottom: 1rem;
+  color: #3c4043;
+}
+
+.okn-markdown ul,
+.okn-markdown ol {
+  padding-left: 1.35rem;
+  margin-bottom: 1.15rem;
+}
+
+.okn-markdown li {
+  margin-bottom: 0.4rem;
+  color: #3c4043;
+}
+
+.okn-markdown strong {
+  color: var(--okn-ink);
+  font-weight: 600;
+}
+
+.okn-markdown code {
+  background: var(--okn-surface);
+  border: 1px solid var(--okn-border);
+  border-radius: 5px;
+  padding: 0.12rem 0.38rem;
+  font-size: 0.85em;
+  color: var(--okn-accent);
+}
+
+.okn-markdown pre {
+  background: #1e293b;
+  color: #f8fafc;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  margin-bottom: 1.25rem;
+}
+
+.okn-markdown pre code {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  padding: 0;
+}
+
+.okn-markdown blockquote {
+  background: var(--okn-surface);
+  border-left: 3px solid var(--okn-btc);
+  border-radius: 0 8px 8px 0;
+  padding: 0.75rem 1rem;
+  margin: 1.25rem 0;
+  color: var(--okn-ink-muted);
+}
+
+.okn-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+}
+
+.okn-markdown th,
+.okn-markdown td {
+  border: 1px solid var(--okn-border);
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+}
+
+.okn-markdown th {
+  background: var(--okn-surface);
+  font-weight: 600;
+}
+
+.okn-markdown a {
+  color: var(--okn-accent-blue);
+  text-decoration: none;
+}
+
+.okn-markdown a:hover {
+  text-decoration: underline;
+}
+
+.okn-docs-filter .form-control {
+  border-color: var(--okn-border);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  background-color: var(--okn-bg);
+}
+
+.okn-docs-filter .form-control:focus {
+  border-color: var(--okn-accent-blue);
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.15);
+}
